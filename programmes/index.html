@@ -49,7 +49,7 @@
     --sans: 'DM Sans', sans-serif;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 160px; }
   body { font-family: var(--sans); background: var(--white); color: var(--text-dark); }
 
   /* &mdash;&nbsp;&mdash;&nbsp; NAV &mdash;&nbsp;&mdash;&nbsp; */
@@ -190,10 +190,23 @@
     padding: 0.85rem 1rem;
     display: flex; align-items: center; gap: 0.6rem;
     font-size: 0.85rem; font-weight: 500; color: var(--text-dark);
-    transition: box-shadow 0.2s, transform 0.2s;
+    text-decoration: none;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  }
+  .dim-pill::after {
+    content: '→';
+    margin-left: auto;
+    opacity: 0.45;
+    transform: translateX(-3px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
   .dim-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(194,24,91,0.12); }
+  .dim-pill:hover::after,
+  .dim-pill:focus-visible::after { opacity: 1; transform: translateX(0); }
+  .dim-pill:focus-visible { outline: 3px solid var(--pink-soft); outline-offset: 3px; }
   .dim-pill.highlight { background: var(--pink-deep); border-color: var(--pink-deep); color: white; }
+  .dim-pill.highlight:hover { border-color: var(--pink-deep); }
   .dim-pill-icon { font-size: 1.2rem; }
 
   /* &mdash;&nbsp;&mdash;&nbsp; DIMENSION NAV TABS &mdash;&nbsp;&mdash;&nbsp; */
@@ -512,14 +525,14 @@
   </div>
   <div class="intro-visual reveal">
     <div class="dim-pills">
-      <div class="dim-pill"><span class="dim-pill-icon">🏋️</span> Physical</div>
-      <div class="dim-pill"><span class="dim-pill-icon">🧠</span> Mental</div>
-      <div class="dim-pill"><span class="dim-pill-icon">❤️</span> Emotional</div>
-      <div class="dim-pill"><span class="dim-pill-icon">🤝</span> Social</div>
-      <div class="dim-pill highlight"><span class="dim-pill-icon">💰</span> Financial</div>
-      <div class="dim-pill"><span class="dim-pill-icon">💼</span> Occupational</div>
-      <div class="dim-pill"><span class="dim-pill-icon">📚</span> Intellectual</div>
-      <div class="dim-pill"><span class="dim-pill-icon">🌍</span> Environmental</div>
+      <a class="dim-pill" href="/gallery/#itab-yoga" aria-label="Physical Wellness — International Yoga Day gallery"><span class="dim-pill-icon" aria-hidden="true">🏋️</span> Physical</a>
+      <a class="dim-pill" href="/gallery/#goa" aria-label="Mental Wellness — Wellness Retreat Goa Fest gallery"><span class="dim-pill-icon" aria-hidden="true">🧠</span> Mental</a>
+      <a class="dim-pill" href="/gallery/#empower" aria-label="Emotional Wellness — Voices of Strength gallery"><span class="dim-pill-icon" aria-hidden="true">❤️</span> Emotional</a>
+      <a class="dim-pill" href="/events/#image-fiesta" aria-label="Social Wellness — Image Fiesta"><span class="dim-pill-icon" aria-hidden="true">🤝</span> Social</a>
+      <a class="dim-pill highlight" href="#financial" aria-label="Financial Wellness"><span class="dim-pill-icon" aria-hidden="true">💰</span> Financial</a>
+      <a class="dim-pill" href="/events/#awards" aria-label="Occupational Wellness — Awards and Recognition"><span class="dim-pill-icon" aria-hidden="true">💼</span> Occupational</a>
+      <a class="dim-pill" href="/events/#school-vedic-sciences" aria-label="Intellectual Wellness — School of Vedic Sciences launch ceremony"><span class="dim-pill-icon" aria-hidden="true">📚</span> Intellectual</a>
+      <a class="dim-pill" href="/gallery/#world-environment-day" aria-label="Environmental Wellness — World Environment Day gallery"><span class="dim-pill-icon" aria-hidden="true">🌍</span> Environmental</a>
     </div>
   </div>
 </section>
@@ -935,6 +948,25 @@
     });
   }, { threshold: 0.35 });
   sections.forEach(s => observer.observe(s));
+})();
+</script>
+
+<script>
+(function() {
+  let hash = '';
+  try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch (error) {}
+  if (!hash) return;
+  const alignHashTarget = () => {
+    const target = document.getElementById(hash);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 160;
+    window.scrollTo({ top, behavior: 'auto' });
+  };
+  window.addEventListener('load', () => {
+    setTimeout(alignHashTarget, 700);
+    setTimeout(alignHashTarget, 1800);
+  });
+  window.addEventListener('hashchange', () => setTimeout(alignHashTarget, 50));
 })();
 </script>
 

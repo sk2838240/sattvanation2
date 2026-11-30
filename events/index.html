@@ -49,7 +49,7 @@
     --sans: 'DM Sans', sans-serif;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body { font-family: var(--sans); background: var(--white); color: var(--text-dark); }
 
   /* NAV */
@@ -2751,6 +2751,25 @@
       }
     }
   });
+})();
+</script>
+
+<script>
+(function() {
+  let hash = '';
+  try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch (error) {}
+  if (!hash) return;
+  const alignHashTarget = () => {
+    const target = document.getElementById(hash);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top, behavior: 'auto' });
+  };
+  window.addEventListener('load', () => {
+    setTimeout(alignHashTarget, 900);
+    setTimeout(alignHashTarget, 2100);
+  });
+  window.addEventListener('hashchange', () => setTimeout(alignHashTarget, 50));
 })();
 </script>
 

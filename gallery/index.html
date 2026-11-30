@@ -1707,7 +1707,7 @@
 </section>
 
 <!--  WELLNESS RETREAT GOA FEST: POSTCARD MOSAIC  -->
-<section class="goa-section">
+<section class="goa-section" id="goa">
   <div class="goa-header">
     <span class="goa-badge">☀ Goa</span>
     <span class="section-tag">Wellness Retreat Goa Fest</span>
@@ -2500,6 +2500,25 @@
 
   sats.forEach(s => s.addEventListener('click', () => activate(Number(s.dataset.index))));
   thumbs.forEach(t => t.addEventListener('click', () => activate(Number(t.dataset.index))));
+})();
+</script>
+
+<script>
+(function() {
+  let hash = '';
+  try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch (error) {}
+  if (!hash) return;
+  const alignHashTarget = () => {
+    const target = document.getElementById(hash);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top, behavior: 'auto' });
+  };
+  window.addEventListener('load', () => {
+    setTimeout(alignHashTarget, 900);
+    setTimeout(alignHashTarget, 2100);
+  });
+  window.addEventListener('hashchange', () => setTimeout(alignHashTarget, 50));
 })();
 </script>
 
