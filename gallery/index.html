@@ -2304,6 +2304,13 @@
   let currentIndex = 0;
   const images = [];
 
+  function resolveImage(item) {
+    return {
+      src: typeof item.src === 'function' ? item.src() : item.src,
+      caption: typeof item.caption === 'function' ? item.caption() : item.caption
+    };
+  }
+
   function registerImage(el, src, caption) {
     const idx = images.length;
     images.push({ src, caption, element: el });
@@ -2311,7 +2318,8 @@
     // Keyboard accessibility
     el.setAttribute('tabindex', '0');
     el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', 'Open image: ' + (caption || 'gallery image'));
+    const initial = resolveImage(images[idx]);
+    el.setAttribute('aria-label', 'Open image: ' + (initial.caption || 'gallery image'));
     el.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -2376,12 +2384,30 @@
     if (img) registerImage(tile, img.src, tile.dataset.caption || img.alt || '');
   });
 
+  document.querySelectorAll('.imgset-card').forEach(card => {
+    const img = card.querySelector('img');
+    if (img) registerImage(card, img.src, card.dataset.caption || img.alt || '');
+  });
+
+  const tedCore = document.getElementById('tedCore');
+  const tedCoreImage = document.getElementById('tedCoreImg');
+  const tedCoreLabel = document.getElementById('tedCoreLabel');
+  if (tedCore && tedCoreImage && tedCoreLabel) {
+    registerImage(tedCore, () => tedCoreImage.src, () => tedCoreLabel.textContent.trim());
+  }
+
+  document.querySelectorAll('.ted-sat').forEach(satellite => {
+    const img = satellite.querySelector('img');
+    if (img) registerImage(satellite, img.src, satellite.dataset.label || img.alt || '');
+  });
+
   function openLightbox(index) {
     if (index < 0 || index >= images.length) return;
     currentIndex = index;
-    lightboxImg.src = images[currentIndex].src;
-    lightboxImg.alt = images[currentIndex].caption;
-    lightboxCaption.textContent = images[currentIndex].caption;
+    const item = resolveImage(images[currentIndex]);
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
     setTimeout(() => document.getElementById('lightboxClose').focus(), 60);
@@ -2396,14 +2422,18 @@
 
   function nextImage() {
     currentIndex = (currentIndex + 1) % images.length;
-    lightboxImg.src = images[currentIndex].src;
-    lightboxCaption.textContent = images[currentIndex].caption;
+    const item = resolveImage(images[currentIndex]);
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
   }
 
   function prevImage() {
     currentIndex = (currentIndex - 1 + images.length) % images.length;
-    lightboxImg.src = images[currentIndex].src;
-    lightboxCaption.textContent = images[currentIndex].caption;
+    const item = resolveImage(images[currentIndex]);
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
   }
 
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
@@ -2416,12 +2446,25 @@
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowRight') nextImage();
     if (e.key === 'ArrowLeft') prevImage();
+    if (e.key === 'Tab') {
+      const focusable = Array.from(lightbox.querySelectorAll('button:not([disabled])'));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 })();
 
 /* TED TALK — ORBIT INTERACTION */
 (function () {
   const orbit = document.getElementById('tedOrbit');
+  const core = document.getElementById('tedCore');
   const coreImg = document.getElementById('tedCoreImg');
   const coreLabel = document.getElementById('tedCoreLabel');
   const sats = document.querySelectorAll('.ted-sat');
@@ -2447,6 +2490,7 @@
     setTimeout(() => {
       coreImg.src = item.src;
       coreLabel.textContent = item.label;
+      if (core) core.setAttribute('aria-label', 'Open image: ' + item.label);
       coreImg.style.opacity = '1';
       coreImg.style.transform = 'scale(1)';
     }, 200);

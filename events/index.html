@@ -2031,6 +2031,25 @@
   <div class="footer-copy">&copy; 2026 Sattva Nation. Celebrate Life.</div>
 </footer>
 
+<div class="if-lightbox" id="eventImageLightbox" role="dialog" aria-modal="true" aria-label="Event image viewer" aria-hidden="true">
+  <button class="if-lightbox-close" id="eventImageClose" type="button" aria-label="Close image viewer">
+    <span>Close</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+  </button>
+  <button class="if-lightbox-arrow prev" id="eventImagePrev" type="button" aria-label="Show previous image in full view">
+    <span>Previous</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+  </button>
+  <div class="if-lightbox-stage">
+    <img class="if-lightbox-image" id="eventImageFull" alt="" draggable="false">
+  </div>
+  <button class="if-lightbox-arrow next" id="eventImageNext" type="button" aria-label="Show next image in full view">
+    <span>Next</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+  </button>
+  <div class="if-lightbox-caption" aria-live="polite"><strong id="eventImageCounter">01 / 42</strong><span id="eventImageCaption">Event image</span></div>
+</div>
+
 <script>
 // Mobile navigation toggle
 (function() {
@@ -2587,6 +2606,151 @@
   totalLabel.textContent = String(images.length).padStart(2, '0');
   updateToggle();
   setCurrent(0);
+})();
+</script>
+
+<script>
+(function() {
+  const viewer = document.getElementById('eventImageLightbox');
+  if (!viewer) return;
+
+  const fullImage = document.getElementById('eventImageFull');
+  const counter = document.getElementById('eventImageCounter');
+  const caption = document.getElementById('eventImageCaption');
+  const closeButton = document.getElementById('eventImageClose');
+  const previousButton = document.getElementById('eventImagePrev');
+  const nextButton = document.getElementById('eventImageNext');
+  const images = [];
+  let currentIndex = 0;
+  let returnFocus = null;
+  let previousBodyOverflow = '';
+
+  const clean = value => value ? value.replace(/\s+/g, ' ').trim() : '';
+
+  function register(element, source, text) {
+    if (!element || !source) return;
+    const index = images.length;
+    images.push({ source, caption: text, element });
+    element.setAttribute('tabindex', '0');
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-haspopup', 'dialog');
+    element.setAttribute('aria-label', 'Open full image: ' + text);
+    element.addEventListener('click', () => open(index, element));
+    element.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open(index, element);
+      }
+    });
+  }
+
+  function showImage(index) {
+    currentIndex = (index + images.length) % images.length;
+    const item = images[currentIndex];
+    fullImage.src = item.source;
+    fullImage.alt = item.caption;
+    caption.textContent = item.caption;
+    counter.textContent = String(currentIndex + 1).padStart(2, '0') + ' / ' + String(images.length).padStart(2, '0');
+    viewer.setAttribute('aria-label', item.caption);
+  }
+
+  function open(index, sourceElement) {
+    returnFocus = sourceElement || document.activeElement;
+    showImage(index);
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    viewer.classList.add('active');
+    viewer.setAttribute('aria-hidden', 'false');
+    setTimeout(() => closeButton.focus(), 60);
+  }
+
+  function close() {
+    viewer.classList.remove('active');
+    viewer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = previousBodyOverflow;
+    if (returnFocus) returnFocus.focus();
+  }
+
+  document.querySelectorAll('.past-card').forEach(card => {
+    const source = card.style.backgroundImage.replace(/^url\(['"]?/, '').replace(/['"]?\)\s*$/, '');
+    const title = clean(card.querySelector('.past-card-title')?.textContent);
+    const date = clean(card.querySelector('.past-card-date')?.textContent);
+    register(card, source, [title, date].filter(Boolean).join(' — '));
+  });
+
+  document.querySelectorAll('.sfi-tile').forEach(tile => {
+    const image = tile.querySelector('img');
+    const title = clean(tile.querySelector('.sfi-plate-title')?.textContent);
+    const subtitle = clean(tile.querySelector('.sfi-plate-sub')?.textContent);
+    register(tile, image?.src, [title, subtitle].filter(Boolean).join(' — '));
+  });
+
+  document.querySelectorAll('.award-card').forEach(card => {
+    const image = card.querySelector('img');
+    const title = clean(card.querySelector('.award-plate-title')?.textContent);
+    const subtitle = clean(card.querySelector('.award-plate-sub')?.textContent);
+    register(card, image?.src, [title, subtitle].filter(Boolean).join(' — '));
+  });
+
+  document.querySelectorAll('.cw-expert').forEach(card => {
+    const image = card.querySelector('img');
+    const title = clean(card.querySelector('.cw-expert-name')?.textContent);
+    const role = clean(card.querySelector('.cw-expert-role')?.textContent);
+    register(card, image?.src, [title, role].filter(Boolean).join(' — '));
+  });
+
+  document.querySelectorAll('.cw-card').forEach(card => {
+    const image = card.querySelector('img');
+    const title = clean(card.dataset.caption);
+    const label = clean(card.querySelector('.cw-card-label')?.textContent);
+    register(card, image?.src, [title, label].filter(Boolean).join(' — '));
+  });
+
+  document.querySelectorAll('.news-clip').forEach(clip => {
+    const image = clip.querySelector('img');
+    register(clip, image?.src, 'Sattva Nation media coverage — ' + clean(image?.alt));
+  });
+
+  document.querySelectorAll('.dc-card').forEach(card => {
+    const image = card.querySelector('img');
+    const label = clean(card.querySelector('.dc-label')?.textContent);
+    register(card, image?.src, 'Sattva Nation media coverage — ' + label);
+  });
+
+  closeButton.addEventListener('click', close);
+  previousButton.addEventListener('click', () => showImage(currentIndex - 1));
+  nextButton.addEventListener('click', () => showImage(currentIndex + 1));
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) close();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (!viewer.classList.contains('active')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showImage(currentIndex - 1);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showImage(currentIndex + 1);
+    }
+    if (event.key === 'Tab') {
+      const focusable = Array.from(viewer.querySelectorAll('button:not([disabled])'));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
 })();
 </script>
 
