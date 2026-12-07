@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#c2185b">
 <title>Discover Sattva &ndash; The Art of Living Well</title>
-<meta name="description" content="Explore Sattva Nation brochures and discover the art of living well through mindful living, holistic wellness, and community experiences.">
+<meta name="description" content="Explore the official Sattva Nation brochure and discover the art of living well through mindful living, holistic wellness, and community experiences.">
 <meta name="keywords" content="Discover Sattva, Sattva Nation brochure, art of living well, holistic wellness guide, mindfulness brochure">
 <meta name="author" content="Sattva Nation">
 <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
 <!-- Open Graph / Facebook -->
 <meta property="og:site_name" content="Sattva Nation">
 <meta property="og:title" content="Discover Sattva &ndash; The Art of Living Well">
-<meta property="og:description" content="Explore Sattva Nation brochures and discover the art of living well through mindful living, holistic wellness, and community experiences.">
+<meta property="og:description" content="Explore the official Sattva Nation brochure and discover the art of living well through mindful living, holistic wellness, and community experiences.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sattvanation.com/discover-sattva/">
 <meta property="og:image" content="https://www.sattvanation.com/assets/sattvalogo123.png">
@@ -26,7 +26,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Discover Sattva &ndash; The Art of Living Well">
-<meta name="twitter:description" content="Explore Sattva Nation brochures and discover the art of living well through mindful living, holistic wellness, and community experiences.">
+<meta name="twitter:description" content="Explore the official Sattva Nation brochure and discover the art of living well through mindful living, holistic wellness, and community experiences.">
 <meta name="twitter:image" content="https://www.sattvanation.com/assets/sattvalogo123.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -649,15 +649,14 @@
     font-weight: 300;
   }
   .brochure-grid {
-    max-width: 1180px;
+    max-width: 800px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
   }
   .brochure-card {
-    min-height: 520px;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     background: white;
@@ -678,7 +677,7 @@
     outline-offset: 4px;
   }
   .brochure-cover {
-    height: 320px;
+    height: 520px;
     position: relative;
     overflow: hidden;
     background: var(--pink-pale);
@@ -687,8 +686,8 @@
   .brochure-cover img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    object-fit: contain;
+    object-position: center;
     display: block;
     transition: transform 0.55s ease;
   }
@@ -743,57 +742,6 @@
     font-size: 0.82rem;
     font-weight: 500;
   }
-  .brochure-placeholder {
-    height: 320px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    background: var(--pink-pale);
-    border-bottom: 1px solid #efc9d8;
-    text-align: center;
-  }
-  .brochure-placeholder-index {
-    position: absolute;
-    top: 0.8rem;
-    right: 1.1rem;
-    color: rgba(194,24,91,0.2);
-    font-family: var(--serif);
-    font-size: 3.2rem;
-    line-height: 1;
-  }
-  .brochure-placeholder-mark {
-    width: 64px;
-    height: 64px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(194,24,91,0.32);
-    border-radius: 50%;
-    color: var(--pink-deep);
-    font-family: var(--serif);
-    font-size: 1.35rem;
-  }
-  .brochure-placeholder-title {
-    font-family: var(--serif);
-    font-size: 1.4rem;
-    color: var(--text-dark);
-  }
-  .brochure-placeholder-copy {
-    color: var(--text-muted);
-    font-size: 0.82rem;
-  }
-  .brochure-note {
-    max-width: 700px;
-    margin: 2rem auto 0;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    line-height: 1.6;
-  }
-
   /* RESPONSIVE */
   @media (max-width: 900px) {
     .nav-toggle { display: flex; }
@@ -830,7 +778,7 @@
   @media (max-width: 760px) {
     .brochure-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
     .brochure-card { min-height: 0; }
-    .brochure-cover, .brochure-placeholder { height: 300px; }
+    .brochure-cover { height: 380px; }
   }
   @media (max-width: 620px) {
     .nav-links { gap: 1rem; }
@@ -874,10 +822,9 @@
 <section class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="page-hero-content">
-    <span class="page-hero-eyebrow">Brochure Library</span>
+    <span class="page-hero-eyebrow">Official Brochure</span>
     <h1>Discover <em>Sattva</em></h1>
     <p class="discover-hero-line">The Art of Living Well</p>
-    <p>Explore our brochures, guides, and stories for a more mindful, balanced, and fulfilling way of living.</p>
   </div>
   <div class="breadcrumb">
     <a href="/">Home</a>
@@ -888,9 +835,9 @@
 
 <section class="brochure-section" id="brochures">
   <div class="brochure-header reveal">
-    <span class="section-tag">Brochure Library</span>
-    <h2 class="section-title">Explore the <em>Art of Living Well</em></h2>
-    <p class="brochure-intro">Browse our latest guides and discover the Sattva philosophy, wellness practices, programmes, and experiences in one place.</p>
+    <span class="section-tag">Official Brochure</span>
+    <h2 class="section-title">Sattva Nation <em>Brochure</em></h2>
+    <p class="brochure-intro">Explore the Sattva philosophy, holistic wellness approach, programmes, events, and community in one complete guide.</p>
   </div>
 
   <div class="brochure-grid">
@@ -900,57 +847,14 @@
         <span class="brochure-badge">PDF &middot; 40 Pages</span>
       </div>
       <div class="brochure-info">
-        <div class="brochure-label">Featured Brochure</div>
+        <div class="brochure-label">Official Brochure</div>
         <h3 class="brochure-title">Sattva Nation Brochure</h3>
         <p class="brochure-description">Our complete guide to the Sattva philosophy, holistic wellness approach, programmes, events, and community.</p>
         <span class="brochure-action">Open the brochure &rarr;</span>
       </div>
     </a>
 
-    <article class="brochure-card reveal" aria-label="Brochure two, coming soon">
-      <div class="brochure-placeholder">
-        <span class="brochure-placeholder-index">02</span>
-        <span class="brochure-placeholder-mark" aria-hidden="true">&#10022;</span>
-        <span class="brochure-placeholder-title">Coming Soon</span>
-        <span class="brochure-placeholder-copy">Will update soon</span>
-      </div>
-      <div class="brochure-info">
-        <div class="brochure-label">Brochure 02</div>
-        <h3 class="brochure-title">Coming Soon</h3>
-        <p class="brochure-description">A new Sattva guide is being prepared and will be available here soon.</p>
-      </div>
-    </article>
-
-    <article class="brochure-card reveal" aria-label="Brochure three, coming soon">
-      <div class="brochure-placeholder">
-        <span class="brochure-placeholder-index">03</span>
-        <span class="brochure-placeholder-mark" aria-hidden="true">&#10022;</span>
-        <span class="brochure-placeholder-title">Coming Soon</span>
-        <span class="brochure-placeholder-copy">Will update soon</span>
-      </div>
-      <div class="brochure-info">
-        <div class="brochure-label">Brochure 03</div>
-        <h3 class="brochure-title">Coming Soon</h3>
-        <p class="brochure-description">Another guide to the art of mindful living is on its way.</p>
-      </div>
-    </article>
-
-    <article class="brochure-card reveal" aria-label="Brochure four, coming soon">
-      <div class="brochure-placeholder">
-        <span class="brochure-placeholder-index">04</span>
-        <span class="brochure-placeholder-mark" aria-hidden="true">&#10022;</span>
-        <span class="brochure-placeholder-title">Coming Soon</span>
-        <span class="brochure-placeholder-copy">Will update soon</span>
-      </div>
-      <div class="brochure-info">
-        <div class="brochure-label">Brochure 04</div>
-        <h3 class="brochure-title">Coming Soon</h3>
-        <p class="brochure-description">We are creating more ways to explore and practise the art of living well.</p>
-      </div>
-    </article>
   </div>
-
-  <p class="brochure-note">More Sattva Nation brochures will be added as new editions are published.</p>
 </section>
 </main>
 
